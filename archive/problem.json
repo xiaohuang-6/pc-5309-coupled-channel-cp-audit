@@ -1,0 +1,65 @@
+{
+  "id": "PC-005309",
+  "no": 5309,
+  "title": "First-principles lattice QCD calculation of multi-hadron charm weak decay amplitudes and CP violation",
+  "summary": "Determine the physical nonleptonic D⁰→π⁺π⁻ and D⁰→K⁺K⁻ weak decay amplitudes and their CP conjugates from lattice QCD with the Standard Model weak Hamiltonian.",
+  "statement": "Determine the physical nonleptonic D⁰→π⁺π⁻ and D⁰→K⁺K⁻ weak decay amplitudes and their CP conjugates from lattice QCD with the Standard Model weak Hamiltonian. Use them to predict the direct asymmetry difference ΔA_CP=A_CP(K⁺K⁻)−A_CP(π⁺π⁻), where A_CP(f) is the difference of the D⁰ and anti-D⁰ partial widths to f divided by their sum. At the D mass the two-meson states can rescatter into higher-multiplicity states with the same strong quantum numbers, including four-pion channels. Develop and implement a way to treat or bound the effects of the open coupled channels, with controlled continuum, volume and channel-truncation uncertainties.",
+  "field": "high_energy",
+  "sub": "qcd-and-hadrons",
+  "also": [
+    "nuclear"
+  ],
+  "tags": [
+    "lattice QCD",
+    "charm decays",
+    "CP violation",
+    "D to pi pi",
+    "Lellouch-Luscher formalism",
+    "multi-hadron rescattering"
+  ],
+  "type": "computational_prediction",
+  "status": "open",
+  "recently_solved": false,
+  "year": 2012,
+  "evidence": "E3",
+  "tier": "research_frontier",
+  "checked": "2026-12-01",
+  "sources": [
+    {
+      "title": "Multiple-channel generalization of Lellouch-Luscher formula",
+      "venue": "Phys. Rev. D 86, 016007 (2012)",
+      "year": 2012,
+      "url": "https://arxiv.org/abs/1204.0826",
+      "role": "posed"
+    },
+    {
+      "year": 2026,
+      "url": "https://arxiv.org/abs/2608.30737",
+      "role": "progress"
+    },
+    {
+      "venue": "PoS(LATTICE2025) 021",
+      "year": 2026,
+      "url": "https://arxiv.org/abs/2601.04147",
+      "role": "restated as open"
+    }
+  ],
+  "verification": "expert",
+  "settled": [
+    {
+      "text": "Mukherjee and Hansen (Mar 2026) formulate a leading-order perturbative 2<->4 quantization condition and eigenvector mixing analysis aimed at estimating 4pi effects in D -> pi pi finite-volume matrix elements.",
+      "url": "https://arxiv.org/abs/2603.23609",
+      "locator": ""
+    },
+    {
+      "text": "We find consistent results across these methods for the scattering phase shift as a function of the centre-of-mass energy",
+      "url": "https://arxiv.org/abs/2608.30737",
+      "locator": "Abstract, lattice spectrum and phase shift"
+    }
+  ],
+  "still_open": "Determine the physical nonleptonic D⁰→π⁺π⁻ and D⁰→K⁺K⁻ weak decay amplitudes and their CP conjugates from lattice QCD with the Standard Model weak Hamiltonian.",
+  "still_open_source": {
+    "url": "https://arxiv.org/abs/2601.04147",
+    "locator": "Sec. 1 (see also Sec. 4)"
+  }
+}

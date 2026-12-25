@@ -1,0 +1,385 @@
+{
+  "total_rows": 48000,
+  "shards": {
+    "0": {
+      "bytes": 5283871,
+      "sha256": "b0a75a285d07f35cfe00e03e47b86944df970d2bfb9952259f64f2143759e71b",
+      "rows": 12000,
+      "pc": 5309
+    },
+    "1": {
+      "bytes": 5293782,
+      "sha256": "0f774ac075efecdbc79278199d56105df910d06e5053efb734b922519a45e5c8",
+      "rows": 12000,
+      "pc": 5309
+    },
+    "2": {
+      "bytes": 5268788,
+      "sha256": "4d5fc1496b999820e1dd8c260c0968e5c919743ebe04ecae87a5e307bf515b4e",
+      "rows": 12000,
+      "pc": 5309
+    },
+    "3": {
+      "bytes": 5298506,
+      "sha256": "5b653fc4ab08e2f87d32000a8568f3c13611e1b5612c9b19559b8fc58c2b7b07",
+      "rows": 12000,
+      "pc": 5309
+    }
+  },
+  "total_archived_roots": 216666,
+  "archived_roots_by_st": {
+    "(-1,-1)": 56667,
+    "(-1,1)": 49249,
+    "(1,-1)": 48943,
+    "(1,1)": 61807
+  },
+  "archived_roots_by_true_sheet": {
+    "III": 115801,
+    "II": 95189,
+    "I": 2673,
+    "IV": 3003
+  },
+  "archived_sheet_mismatch_count": 111692,
+  "archived_on_cut_count": 0,
+  "archived_canceled_at_m": 0,
+  "archived_dup_same_E_sheet": 8942,
+  "archived_bad_res_gt_1e8": 0,
+  "archived_max_res_recomputed": 4.523468775646473e-09,
+  "archived_max_res_reported": 4.552911639e-09,
+  "archived_sheetI_complex_poles": 0,
+  "archived_sheetI_real_bound": 2673,
+  "archived_sheetI_real_bic_or_pos": 0,
+  "uniform_total_roots": 384000,
+  "uniform_degree_hist": {
+    "8": 48000
+  },
+  "uniform_roots_by_true_sheet": {
+    "III": 143662,
+    "I": 47618,
+    "II": 140482,
+    "IV": 52238
+  },
+  "uniform_sheetI_complex_poles": 0,
+  "uniform_sheetI_bound_states": 47618,
+  "uniform_sheetI_pos_real": 0,
+  "uniform_missed_by_archive_total": 176271,
+  "uniform_missed_by_archive_absE_lt4": 63822,
+  "uniform_missed_by_archive_absE_ge4": 112449,
+  "uniform_missed_by_archive_bound_sheetI": 46093,
+  "uniform_missed_by_archive_physical_adjacent": 0,
+  "uniform_missed_by_archive_sheetII": 45298,
+  "uniform_missed_by_archive_sheetIII": 35645,
+  "uniform_missed_by_archive_sheetIV": 49235,
+  "rows_missing_at_least_one_root": 47997,
+  "rows_missing_absE_lt4_root": 34100,
+  "rows_missing_bound_state": 43138,
+  "archive_unmatched_to_uniform": 8937,
+  "max_match_dist": 3.289025888177974e-08,
+  "max_unit_err_reported": 1.000066696e-11,
+  "max_unit_err_recomp_S1": 6.70064004282267e-12,
+  "max_unit_err_recomp_full2x2": 6.70064004282267e-12,
+  "max_conv_ratio_err": 0.0,
+  "max_w1_rel_diff_full_range": 0.0,
+  "w1_skipped_below_d_frac_max": 0.0,
+  "min_dist_to_pole_on_grid": 2.110249999964786e-06,
+  "grid_near_pole_count_lt_1e3": 19320,
+  "max_source_sum_w1": 375.7430685,
+  "max_source_sum_w2": 111.0096021,
+  "max_conversion": 0.5991584543,
+  "examples_missed_absE_lt4": [
+    {
+      "shard": 0,
+      "idx": 10,
+      "a": 0.2564102564,
+      "model": [
+        0.5583331665,
+        0.5,
+        0.44791021,
+        0.732936587,
+        0.1289807939,
+        -0.4812126478,
+        0.2051282051,
+        0
+      ],
+      "sheet": "I",
+      "E": [
+        -3.9224193195969397,
+        8.534043479733795e-31
+      ],
+      "absE": 3.9224193195969397
+    },
+    {
+      "shard": 0,
+      "idx": 11,
+      "a": 0.2820512821,
+      "model": [
+        0.5583331665,
+        0.5,
+        0.44791021,
+        0.732936587,
+        0.1289807939,
+        -0.4812126478,
+        0.2256410256,
+        0
+      ],
+      "sheet": "I",
+      "E": [
+        -3.7138290993563725,
+        4.9900646652940396e-29
+      ],
+      "absE": 3.7138290993563725
+    },
+    {
+      "shard": 0,
+      "idx": 12,
+      "a": 0.3076923077,
+      "model": [
+        0.5583331665,
+        0.5,
+        0.44791021,
+        0.732936587,
+        0.1289807939,
+        -0.4812126478,
+        0.2461538462,
+        0
+      ],
+      "sheet": "I",
+      "E": [
+        -3.5118615888912452,
+        5.940575759922381e-30
+      ],
+      "absE": 3.5118615888912452
+    },
+    {
+      "shard": 0,
+      "idx": 13,
+      "a": 0.3333333333,
+      "model": [
+        0.5583331665,
+        0.5,
+        0.44791021,
+        0.732936587,
+        0.1289807939,
+        -0.4812126478,
+        0.2666666667,
+        0
+      ],
+      "sheet": "I",
+      "E": [
+        -3.317739462867349,
+        7.887537986859603e-30
+      ],
+      "absE": 3.317739462867349
+    },
+    {
+      "shard": 0,
+      "idx": 14,
+      "a": 0.358974359,
+      "model": [
+        0.5583331665,
+        0.5,
+        0.44791021,
+        0.732936587,
+        0.1289807939,
+        -0.4812126478,
+        0.2871794872,
+        0
+      ],
+      "sheet": "I",
+      "E": [
+        -3.1322704878472063,
+        1.2541032029355023e-29
+      ],
+      "absE": 3.1322704878472063
+    }
+  ],
+  "examples_missed_bound": [
+    {
+      "shard": 0,
+      "idx": 0,
+      "a": 0,
+      "model": [
+        0.5583331665,
+        0.5,
+        0.44791021,
+        0.732936587,
+        0.1289807939,
+        -0.4812126478,
+        0,
+        0
+      ],
+      "E": [
+        -5.7332800220840525,
+        -1.0056168212186942e-29
+      ]
+    },
+    {
+      "shard": 0,
+      "idx": 1,
+      "a": 0.02564102564,
+      "model": [
+        0.5583331665,
+        0.5,
+        0.44791021,
+        0.732936587,
+        0.1289807939,
+        -0.4812126478,
+        0.02051282051,
+        0
+      ],
+      "E": [
+        -5.634552253728231,
+        3.4481654301469937e-29
+      ]
+    },
+    {
+      "shard": 0,
+      "idx": 2,
+      "a": 0.05128205128,
+      "model": [
+        0.5583331665,
+        0.5,
+        0.44791021,
+        0.732936587,
+        0.1289807939,
+        -0.4812126478,
+        0.04102564103,
+        0
+      ],
+      "E": [
+        -5.506431013286239,
+        8.024275792430484e-29
+      ]
+    },
+    {
+      "shard": 0,
+      "idx": 3,
+      "a": 0.07692307692,
+      "model": [
+        0.5583331665,
+        0.5,
+        0.44791021,
+        0.732936587,
+        0.1289807939,
+        -0.4812126478,
+        0.06153846154,
+        0
+      ],
+      "E": [
+        -5.352497669041887,
+        -4.0239398302556537e-29
+      ]
+    },
+    {
+      "shard": 0,
+      "idx": 4,
+      "a": 0.1025641026,
+      "model": [
+        0.5583331665,
+        0.5,
+        0.44791021,
+        0.732936587,
+        0.1289807939,
+        -0.4812126478,
+        0.08205128205,
+        0
+      ],
+      "E": [
+        -5.177040090279562,
+        7.466014015467643e-30
+      ]
+    }
+  ],
+  "examples_sheet_mismatch": [
+    {
+      "shard": 0,
+      "idx": 0,
+      "st": [
+        1,
+        -1
+      ],
+      "true_sig": [
+        -1,
+        1
+      ],
+      "sheet": "II",
+      "E": [
+        0.5656316679,
+        -0.01095839202
+      ]
+    },
+    {
+      "shard": 0,
+      "idx": 0,
+      "st": [
+        1,
+        1
+      ],
+      "true_sig": [
+        -1,
+        -1
+      ],
+      "sheet": "III",
+      "E": [
+        0.3211230466,
+        -0.1970751694
+      ]
+    },
+    {
+      "shard": 0,
+      "idx": 1,
+      "st": [
+        1,
+        -1
+      ],
+      "true_sig": [
+        -1,
+        1
+      ],
+      "sheet": "II",
+      "E": [
+        0.5643729403,
+        -0.01201278359
+      ]
+    },
+    {
+      "shard": 0,
+      "idx": 1,
+      "st": [
+        1,
+        1
+      ],
+      "true_sig": [
+        -1,
+        -1
+      ],
+      "sheet": "III",
+      "E": [
+        0.3194404352,
+        -0.2017019844
+      ]
+    },
+    {
+      "shard": 0,
+      "idx": 2,
+      "st": [
+        1,
+        -1
+      ],
+      "true_sig": [
+        -1,
+        1
+      ],
+      "sheet": "II",
+      "E": [
+        0.563122002,
+        -0.01301484358
+      ]
+    }
+  ],
+  "examples_on_cut": [],
+  "examples_large_res": [],
+  "examples_large_w1": [],
+  "uniform_poly_max_rel_res": 3.6725120811888966e-16,
+  "rows_with_w0": 0
+}

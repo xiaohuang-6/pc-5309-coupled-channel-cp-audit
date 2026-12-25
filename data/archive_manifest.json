@@ -1,0 +1,64 @@
+{
+  "problem_id": "PC-005309",
+  "note": "Original Slurm submission script omitted from public repo to avoid publishing cluster account/filesystem metadata; parameters are recorded in README.md and proof.md.",
+  "original_archive_files": {
+    "solve.cpp": {
+      "bytes": 3044,
+      "sha256": "849d81c8bf378448e52050a79fbed24a107eea7fd93f6175724458f615f6b3c8"
+    },
+    "README.md": {
+      "bytes": 1014,
+      "sha256": "ccdf373eb701562f3eec7a147ddfdfa5b34ac3a8158ae35f390a1380b718fd2d"
+    },
+    "problem.json": {
+      "bytes": 2916,
+      "sha256": "f0f86ced29962439905a585de112d58d4fe65b7409c36ae2a1905d31a4871571"
+    },
+    "results_0.json": {
+      "bytes": 5283871,
+      "sha256": "b0a75a285d07f35cfe00e03e47b86944df970d2bfb9952259f64f2143759e71b"
+    },
+    "results_1.json": {
+      "bytes": 5293782,
+      "sha256": "0f774ac075efecdbc79278199d56105df910d06e5053efb734b922519a45e5c8"
+    },
+    "results_2.json": {
+      "bytes": 5268788,
+      "sha256": "4d5fc1496b999820e1dd8c260c0968e5c919743ebe04ecae87a5e307bf515b4e"
+    },
+    "results_3.json": {
+      "bytes": 5298506,
+      "sha256": "5b653fc4ab08e2f87d32000a8568f3c13611e1b5612c9b19559b8fc58c2b7b07"
+    }
+  },
+  "bundled_archive_files": {
+    "archive/README.md": {
+      "bytes": 1014,
+      "sha256": "ccdf373eb701562f3eec7a147ddfdfa5b34ac3a8158ae35f390a1380b718fd2d"
+    },
+    "archive/problem.json": {
+      "bytes": 2916,
+      "sha256": "f0f86ced29962439905a585de112d58d4fe65b7409c36ae2a1905d31a4871571"
+    },
+    "archive/results_0.json.gz": {
+      "bytes": 1310995,
+      "sha256": "3c86ea8f82d36c3c92d154ef3defc8516e44ae87c1d05e13abb47478fc7ca160"
+    },
+    "archive/results_1.json.gz": {
+      "bytes": 1310211,
+      "sha256": "d84e960bed8024a983ed0bcf0f74400ed72016679283cb651cc918ad15262568"
+    },
+    "archive/results_2.json.gz": {
+      "bytes": 1302087,
+      "sha256": "e332f1ae561fffe7b751ecedcc0d561190eaebb706f65c90939e47a27a0807d1"
+    },
+    "archive/results_3.json.gz": {
+      "bytes": 1313023,
+      "sha256": "f93573e3fb8ef1e12b925b0fc6b8afcc9165d0b334407f458c9423af3109a5ff"
+    },
+    "archive/solve.cpp": {
+      "bytes": 3044,
+      "sha256": "849d81c8bf378448e52050a79fbed24a107eea7fd93f6175724458f615f6b3c8"
+    }
+  }
+}

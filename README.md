@@ -14,6 +14,7 @@ This repository bundles, audits, and repairs the precomputed 48,000-row dimensio
 - **Black et al. / OpenLat (2026)** (`arXiv:2608.30737v1`)
 - **LHCb (2019)**, *Phys. Rev. Lett.* **122**, 211803 (`arXiv:1903.08726`)
 - **LHCb (2023)**, *Phys. Rev. Lett.* **131**, 091802 (`arXiv:2209.03179`)
+- **Pich, Solomonidi & Vale Silva (2026)**, `ZU-TH 30/26` (`arXiv:2608.21212`)
 
 No lattice QCD ensembles, weak-Hamiltonian renormalization, physical mass calibration, $4\pi$ quantization condition (QC4), or Standard Model $\Delta A_{CP}$ prediction are computed here.
 
@@ -28,7 +29,7 @@ No lattice QCD ensembles, weak-Hamiltonian renormalization, physical mass calibr
 2. **Rigorous Theorems 1–4 ([proof.md](proof.md)):**
    - **Theorem 1:** Biholomorphic uniformization $u = -i(k_1+k_2)/\sqrt{d}$ mapping all 4 sheets onto $\mathbb{C}^\times$ partitioned by $|u|=1$ and $\operatorname{Re} u = 0$, exact real degree-8 polynomial $Q(u) \in \mathbb{R}[u]$, and sharp rank-1 residue criterion at $E = m$ (separating spurious $g=0$ cancellations from genuine poles at $m < 0, g \neq 0$).
    - **Theorem 2:** Exact physical-sheet (Sheet I) no-complex-pole causality theorem for arbitrary $N$-channel $s$-wave ($\ell=0$) real symmetric $C$ + positive-residue pole sums, sharp bound-state cap $N + M_-$ ($\le 2$ for `PC-5309` with $m \ge 0$), exact Friedrich–Wintgen embedded BIC condition on $(0, d)$, and analytic/Arb-certified $p$-wave ($\ell = 1$) Sheet-I complex-pole counterexample ($\kappa^3 - \kappa^2 + 1 = 0$, $\Delta = -23$).
-   - **Theorem 3:** Exact $P$-vector optical/Watson identities, exact closed 2-channel Blatt–Biedenharn CPT asymmetry identity, and sharp open-channel ($4\pi$-proxy) $O(\sqrt{\epsilon_{\mathrm{inel}}})$ bound (tightness ratio `> 0.999999` at $\alpha = 10^{-4}$), contrasted with LHCb `arXiv:2209.03179`.
+   - **Theorem 3:** Exact $P$-vector optical/Watson identities, known closed 2-channel $I=0$ CPT-unitarity asymmetry identity (`arXiv:2608.21212`, Eqs. (22), (24), (31)) rewritten in Blatt–Biedenharn form, and sharp open-$I=0$-channel $O(\sqrt{\epsilon_{\mathrm{inel}}})$ leakage bound (tightness ratio `> 0.999999` at $\alpha = 10^{-4}$; applies to omitted $I=0$ channels coupled to $\{(\pi\pi)_{I=0}, (K\bar{K})_{I=0}\}$, **not** a $4\pi$ proxy for the definite-charge pair $\{\pi^+\pi^-, K^+K^-\}$, which also couples to $\pi^0\pi^0, K^0\bar{K}^0$ and receives $I=2, 1$ interferences).
    - **Theorem 4:** Exact algebraic proof & 50-dps verification of Hansen–Sharpe `arXiv:1204.0826v4` factorization ($4\mathcal{C}_1\mathcal{C}_2 = \mathcal{C}_{12}^2$), eigenphase vs. spectral-slope LL equivalence (`< 1e-17`), 3-line $(v_1, v_2)$ recovery (`< 1e-14`), OpenLat `arXiv:2608.30737v1` phase shift ($\delta_{\mathbf{27}} = -38.43^\circ \pm 2.39^\circ$ vs. `-38.4(2.4)°`), and Mukherjee–Hansen `arXiv:2603.23609v1` Eq. (217)–(220) mixing norm (`7.47%`).
 3. **Repaired solver (`solve_fixed.cpp.gz`):**
    - Compiles cleanly with `g++ -O3 -std=c++17 -Wall -Wextra -Werror`.

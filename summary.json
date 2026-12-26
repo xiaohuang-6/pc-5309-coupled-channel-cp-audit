@@ -15,11 +15,12 @@
   "fixed_max_det_rel_res": "1.051e-15",
   "fixed_max_unit_err_full2x2": "4.880e-16",
   "krawczyk_control_roots": "32/32",
+  "rev2_counterexample_roots": "12/12",
   "pwave_cubic_discriminant": -23,
   "thm3_open_3ch_max_ratio": "0.841344",
   "thm3_saturation_alpha1e4": "0.999999960000",
   "openlat_delta27_deg": -38.434,
   "hs_ll_max_rel_1507_vs_1938": "5.202e-18",
   "hs_ll_recovery_err_3lines": "1.110e-16",
-  "tamper_tests_rejected": "12/12"
+  "tamper_tests_rejected": "14/14"
 }

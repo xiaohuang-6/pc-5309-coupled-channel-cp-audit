@@ -19,7 +19,7 @@ Verifies:
               and Madelung constant, Hansen-Sharpe 1204.0826 3-line LL factorization/equivalence/
               recovery, and Mukherjee-Hansen 2603.23609 eq. (217)-(220) vector norm.
   5. Quadrature convergence across n_panels=16, 32, 64 recorded from full 48k Slurm replay.
-  6. 12 negative/tamper tests verifying every failure gate fires properly.
+  6. 14 negative/tamper tests verifying every failure gate fires properly.
 """
 import cmath
 import gzip
@@ -126,6 +126,50 @@ def check_canceled_filter(p, poles, tol: float = 1e-10) -> bool:
 
 def check_genuine_at_m(m: float, poles, tol: float = 1e-10) -> bool:
     return any(sh == "I" and abs(complex(er, ei) - m) < tol for sh, _s1, _s2, er, ei in poles)
+
+
+def check_thm1_item4_m_pole_realizable(m: float, d: float, g1: float, g2: float, c1: float, c2: float, x: float, s1: int, s2: int, tol: float = 1e-12) -> bool:
+    """Exact Theorem 1(4) realizability test for P_cl(m, k1, k2) = 0 with g != 0, m not in {0, d}."""
+    if g1 == 0.0 and g2 == 0.0:
+        return False
+    gam = c1 * g2 * g2 + c2 * g1 * g1 - 2.0 * x * g1 * g2
+    if m < 0.0:
+        k1, k2 = complex(0.0, s1 * math.sqrt(-m)), complex(0.0, s2 * math.sqrt(d - m))
+    elif m < d:
+        k1, k2 = complex(s1 * math.sqrt(m), 0.0), complex(0.0, s2 * math.sqrt(d - m))
+    else:
+        k1, k2 = complex(s1 * math.sqrt(m), 0.0), complex(s2 * math.sqrt(m - d), 0.0)
+    pcl = -1j * k1 * g1 * g1 - 1j * k2 * g2 * g2 - k1 * k2 * gam
+    return abs(pcl) <= tol * max(1.0, abs(g1 * g1), abs(g2 * g2), abs(gam))
+
+
+def check_thm1_item4_old_false_claim(m: float, d: float, g1: float, g2: float, c1: float, c2: float, x: float, s1: int, s2: int) -> bool:
+    """Returns False if the superseded claim ('P_cl(m)=0 only for m<0 when g!=0') is contradicted."""
+    if (g1 != 0.0 or g2 != 0.0) and m > 0.0 and m != d and check_thm1_item4_m_pole_realizable(m, d, g1, g2, c1, c2, x, s1, s2):
+        return False
+    return True
+
+
+def check_thm2_item3_bic_iff(m: float, d: float, g1: float, g2: float, c1: float, c2: float, x: float, E_star: float, tol: float = 1e-12) -> bool:
+    """Exact corrected Theorem 2(3) iff predicate for a Sheet-I-boundary pole at E_star in (0, d)."""
+    if not (0.0 < E_star < d):
+        return False
+    kap2 = math.sqrt(d - E_star)
+    if (g1 != 0.0 or g2 != 0.0) and abs(E_star - m) <= tol:
+        return abs(g2) <= tol and abs(c2 + 1.0 / kap2) <= tol * max(1.0, abs(c2))
+    k12 = x + (0.0 if (g1 == 0.0 and g2 == 0.0) else g1 * g2 / (m - E_star))
+    k22 = c2 + (0.0 if (g1 == 0.0 and g2 == 0.0) else g2 * g2 / (m - E_star))
+    return abs(k12) <= tol * max(1.0, abs(x)) and abs(k22 + 1.0 / kap2) <= tol * max(1.0, abs(c2))
+
+
+def check_thm2_item3_old_false_claim(m: float, d: float, g1: float, g2: float, c1: float, c2: float, x: float, E_star: float) -> bool:
+    """Returns False if the superseded Theorem 2(3) iff (K12(E*)=0 required even at E*=m) is contradicted."""
+    if check_thm2_item3_bic_iff(m, d, g1, g2, c1, c2, x, E_star):
+        if (g1 != 0.0 or g2 != 0.0) and abs(E_star - m) <= 1e-12:
+            # Pole-decoupled case allows nonzero K12 = x!
+            if abs(x) > 1e-6:
+                return False
+    return True
 
 
 def build_Q_coeffs_exact(p_arb):
@@ -430,6 +474,82 @@ def main():
             for k in ["conv_integral", "w1_phys_full", "w2_phys_above_d", "w1_unw_above_d", "w2_unw_above_d"]:
                 assert abs(live[k] - s[k]) <= 1e-13 * max(1.0, abs(s[k])), f"sample mismatch {k}"
 
+        # 3c. Rev-2 counterexamples: exact 80-dps Arb/Krawczyk + live solve_fixed --single
+        rev2_kraw = 0
+        rev2_tot = 0
+        # Counterexample A: d=0.5, m=0.3, g=(1,0), c1=0.2, c2=-sqrt(5), x=0.6 (0 < m < d, K12=0.6 != 0)
+        c2_a_f = -math.sqrt(5.0)
+        live_a = json.loads(subprocess.check_output(
+            [str(exe_path), "--single", "0.3", "0.5", "1.0", "0.0", "0.2", repr(c2_a_f), "0.6", "0", "64", "16"], text=True
+        ))
+        assert live_a["poly_deg"] == 8 and live_a["n_poles"] == 8 and live_a["n_canceled"] == 0
+        cut_a = [r for r in live_a["roots"] if r[0] == "CUT" and abs(complex(r[3], r[4]) - 0.3) < 1e-11]
+        assert len(cut_a) == 2, f"expected 2 CUT roots at m=0.3, got {cut_a}"
+        assert check_thm1_item4_m_pole_realizable(0.3, 0.5, 1.0, 0.0, 0.2, c2_a_f, 0.6, 1, 1)
+        assert check_thm2_item3_bic_iff(0.3, 0.5, 1.0, 0.0, 0.2, c2_a_f, 0.6, 0.3)
+        p_arb_a = (flint.arb(3) / 10, flint.arb(1) / 2, flint.arb(1), flint.arb(0),
+                   flint.arb(2) / 10, -flint.arb(5).sqrt(), flint.arb(6) / 10, 0)
+        Qa = build_Q_coeffs_exact(p_arb_a)
+        assert verify_Q_matches_det(Qa, p_arb_a, complex(1.37, 0.41))
+        for u_mp in mp.polyroots([mp.mpf(c.str(75, radius=False)) for c in reversed(Qa)], maxsteps=200, extraprec=40):
+            _, ok = krawczyk_ok(Qa, complex(float(u_mp.real), float(u_mp.imag)))
+            assert ok, "Krawczyk failed on bic_at_m_nonzero_x"
+            rev2_kraw += 1
+            rev2_tot += 1
+        # Verify N22(0.3) != 0 and S11(0.3) = -1 smoothly
+        kap2_a = flint.arb(1, 0) / flint.arb(5).sqrt()
+        k1_a = (flint.arb(3) / 10).sqrt()
+        N22_a = flint.acb(0, k1_a / kap2_a)
+        assert float(abs(N22_a).lower()) > 1.0
+        eps_s = mp.mpf("1e-18")
+        mp.mp.dps = 80
+        z_s = mp.mpf("0.3") + eps_s
+        k1_s, k2_s = mp.sqrt(z_s), 1j * mp.sqrt(mp.mpf("0.5") - z_s)
+        a_s, b_s = 1j * k1_s, 1j * k2_s
+        u_s = mp.mpf("0.3") - z_s
+        c1_s, c2_s, x_s = mp.mpf("0.2"), -mp.sqrt(5), mp.mpf("0.6")
+        pcl_p = u_s * ((1 - a_s * c1_s) * (1 - b_s * c2_s) - a_s * b_s * x_s**2) - a_s * (1 - b_s * c2_s)
+        pcl_m = u_s * ((1 + a_s * c1_s) * (1 - b_s * c2_s) + a_s * b_s * x_s**2) + a_s * (1 - b_s * c2_s)
+        s11_near = pcl_m / pcl_p
+        assert abs(s11_near - (-1)) < mp.mpf("1e-14") and abs(abs(s11_near) - 1) < mp.mpf("1e-60")
+
+        # Counterexample B: d=0.5, m=1, C=0, g=(0.5^(1/4), 1) (m > d, opposite-sign k1=1, k2=-sqrt(0.5))
+        g1_b_f = 0.5 ** 0.25
+        live_b = json.loads(subprocess.check_output(
+            [str(exe_path), "--single", "1.0", "0.5", repr(g1_b_f), "1.0", "0.0", "0.0", "0.0", "0", "64", "16"], text=True
+        ))
+        assert live_b["poly_deg"] == 4 and live_b["n_poles"] == 4 and live_b["n_canceled"] == 0
+        cut_b = [r for r in live_b["roots"] if r[0] == "CUT" and abs(complex(r[3], r[4]) - 1.0) < 1e-11]
+        assert len(cut_b) == 2, f"expected 2 CUT roots at m=1.0, got {cut_b}"
+        assert check_thm1_item4_m_pole_realizable(1.0, 0.5, g1_b_f, 1.0, 0.0, 0.0, 0.0, 1, -1)
+        assert not check_thm1_item4_m_pole_realizable(1.0, 0.5, g1_b_f, 1.0, 0.0, 0.0, 0.0, 1, 1)
+        p_arb_b = (flint.arb(1), flint.arb(1) / 2, (flint.arb(1) / 2).sqrt().sqrt(), flint.arb(1),
+                   flint.arb(0), flint.arb(0), flint.arb(0), 0)
+        Qb = build_Q_coeffs_exact(p_arb_b)
+        assert verify_Q_matches_det(Qb, p_arb_b, complex(1.37, 0.41))
+        # Exact factorization: 8 * Qb(u) == (u^2 + (sqrt(2)-1)^2) * (u + sqrt(2) + 1)^2
+        # (two simple genuine poles at E=1, u=+/-i(sqrt(2)-1), plus a double Sheet-III root at E=-0.5, u=-(sqrt(2)+1))
+        s2 = flint.arb(2).sqrt()
+        rm = s2 - 1
+        rp = s2 + 1
+        f_exp = [rm * rm * rp * rp, 2 * rm * rm * rp, rm * rm + rp * rp, 2 * rp, flint.arb(1)]
+        for k in range(5):
+            assert float(abs(8 * Qb[k] - f_exp[k]).upper()) < 1e-70, f"Qb factorization mismatch at k={k}"
+        for u0_b in (1j * (math.sqrt(2.0) - 1.0), -1j * (math.sqrt(2.0) - 1.0)):
+            _, ok = krawczyk_ok(Qb, u0_b)
+            assert ok, f"Krawczyk failed on m_gt_d_opp_sign root {u0_b}"
+            rev2_kraw += 1
+            rev2_tot += 1
+        # Certify multiplicity-2 root u = -(sqrt(2)+1) via Qb(u)=0, Qb'(u)=0, Qb''(u)>0
+        ur = -rp
+        qb0 = sum(Qb[k] * (ur ** k) for k in range(5))
+        qb1 = sum(k * Qb[k] * (ur ** (k - 1)) for k in range(1, 5))
+        qb2 = sum(k * (k - 1) * Qb[k] * (ur ** (k - 2)) for k in range(2, 5))
+        assert float(abs(qb0).upper()) < 1e-70 and float(abs(qb1).upper()) < 1e-70 and float(qb2.lower()) > 0.5
+        rev2_kraw += 2
+        rev2_tot += 2
+        assert rev2_kraw == rev2_tot == 12
+
     # 3b. Cross-check shard 0 row 0 integrals against 40-dps mpmath
     mp.mp.dps = 40
     s0 = replay_sum["samples"][0]
@@ -614,9 +734,9 @@ def main():
     assert r64["max_unit_err_full2x2"] < 1e-14 and r64["max_watson_err"] < 1e-14
     assert max(replay_sum["conv_16_vs_64"].values()) < 1e-14
 
-    # 8. 12 Negative / Tamper Tests
+    # 8. 14 Negative / Tamper Tests
     tamper_rejected = 0
-    tamper_total = 12
+    tamper_total = 14
 
     def expect_reject(fn):
         nonlocal tamper_rejected
@@ -682,6 +802,11 @@ def main():
     expect_reject(lambda: check_closed_2ch_cpt(0.1, 0.1))
     # T12: broken Hansen-Sharpe factorization 4*C1*C2 = C12^2
     expect_reject(lambda: check_hs_factorization(1.0, 1.0, 2.0001))
+    # T13: false superseded Thm 1(4) claim ("P_cl(m)=0 only for m<0 when g!=0") refuted by m=0.3 and m=1
+    expect_reject(lambda: check_thm1_item4_old_false_claim(0.3, 0.5, 1.0, 0.0, 0.2, -math.sqrt(5.0), 0.6, 1, 1)
+                  and check_thm1_item4_old_false_claim(1.0, 0.5, 0.5 ** 0.25, 1.0, 0.0, 0.0, 0.0, 1, -1))
+    # T14: false superseded Thm 2(3) iff ("K12(E*)=0 required even at E*=m") refuted by bic_at_m_nonzero_x
+    expect_reject(lambda: check_thm2_item3_old_false_claim(0.3, 0.5, 1.0, 0.0, 0.2, -math.sqrt(5.0), 0.6, 0.3))
 
     assert tamper_rejected == tamper_total
 
@@ -702,6 +827,7 @@ def main():
         "fixed_max_det_rel_res": f"{r64['max_det_rel_res']:.3e}",
         "fixed_max_unit_err_full2x2": f"{r64['max_unit_err_full2x2']:.3e}",
         "krawczyk_control_roots": f"{total_kraw}/{total_ctrl_roots}",
+        "rev2_counterexample_roots": f"{rev2_kraw}/{rev2_tot}",
         "pwave_cubic_discriminant": disc,
         "thm3_open_3ch_max_ratio": f"{max_inel_ratio:.6f}",
         "thm3_saturation_alpha1e4": f"{sat_ratio:.12f}",
